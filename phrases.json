@@ -10,43 +10,33 @@
       "ja": "次の変針点までの距離は？"
     },
     {
-      "en": "X miles to the anchorage, Sir.",
-      "ja": "錨地までXマイルです。"
+      "en": "5 miles to the anchorage, Sir.",
+      "ja": "錨地まで5マイルです。"
     },
     {
-      "en": "X cables to the anchorage, Sir.",
-      "ja": "錨地までXケーブルです。"
+      "en": "5 cables to the anchorage, Sir.",
+      "ja": "錨地まで5ケーブルです。"
     },
     {
-      "en": "X miles to the next way point, Sir.",
-      "ja": "次の変針点までXマイルです。"
+      "en": "5 miles to the next way point, Sir.",
+      "ja": "次の変針点まで5マイルです。"
     },
     {
-      "en": "X cables to the next way point, Sir.",
-      "ja": "次の変針点までXケーブルです。"
+      "en": "5 cables to the next way point, Sir.",
+      "ja": "次の変針点まで5ケーブルです。"
     },
     {
       "en": "What is our position?",
       "ja": "位置は？"
     },
     {
-      "en": "X cables left of the charted course line, Sir.",
-      "ja": "コースラインの左Xケーブルです。",
+      "en": "5 cables right of the charted course line, Sir.",
+      "ja": "コースラインの右5ケーブルです。",
       "enAccept": [
-        "X cables left, Sir."
+        "5 cables right, Sir."
       ],
       "jaAccept": [
-        "左Xケーブルです。"
-      ]
-    },
-    {
-      "en": "X cables right of the charted course line, Sir.",
-      "ja": "コースラインの右Xケーブルです。",
-      "enAccept": [
-        "X cables right, Sir."
-      ],
-      "jaAccept": [
-        "右Xケーブルです。"
+        "右5ケーブルです。"
       ]
     },
     {
@@ -58,12 +48,12 @@
       "ja": "次の変針点の方向は？"
     },
     {
-      "en": "The bearing to the anchorage is X degrees.",
-      "ja": "錨地の方向、X度です。"
+      "en": "The bearing to the anchorage is 5 degrees.",
+      "ja": "錨地の方向、5度です。"
     },
     {
-      "en": "The bearing to the next way point is X degrees.",
-      "ja": "次の変針点の方向、X度です。"
+      "en": "The bearing to the next way point is 5 degrees.",
+      "ja": "次の変針点の方向、5度です。"
     },
     {
       "en": "Announce \"Man your stations for anchoring.\"",
@@ -78,52 +68,17 @@
       "ja": "マイクかけました。"
     },
     {
-      "en": "Anchoring instruction. Port anchor, X shackles on deck. Charted depth is Y meters.",
-      "ja": "投錨指示。左舷錨。X節デッキ。予定水深Yメートル。",
+      "en": "Anchoring instruction. Starboard anchor, 5 shackles on deck. Charted depth is 5 meters.",
+      "ja": "投錨指示。右舷錨。5節デッキ。予定水深5メートル。",
       "enAccept": [
-        "Anchoring instruction. Port anchor, X shackles on deck. Charted depth Y meters."
+        "Anchoring instruction. Starboard anchor, 5 shackles on deck. Charted depth 5 meters."
       ]
     },
     {
-      "en": "Anchoring instruction. Port anchor, X shackles in the water. Charted depth is Y meters.",
-      "ja": "投錨指示。左舷錨。X節水。予定水深Yメートル。",
+      "en": "Anchoring instruction. Starboard anchor, 5 shackles in the water. Charted depth is 5 meters.",
+      "ja": "投錨指示。右舷錨。5節水。予定水深5メートル。",
       "enAccept": [
-        "Anchoring instruction. Port anchor, X shackles in the water. Charted depth Y meters."
-      ]
-    },
-    {
-      "en": "Anchoring instruction. Starboard anchor, X shackles on deck. Charted depth is Y meters.",
-      "ja": "投錨指示。右舷錨。X節デッキ。予定水深Yメートル。",
-      "enAccept": [
-        "Anchoring instruction. Starboard anchor, X shackles on deck. Charted depth Y meters."
-      ]
-    },
-    {
-      "en": "Anchoring instruction. Starboard anchor, X shackles in the water. Charted depth is Y meters.",
-      "ja": "投錨指示。右舷錨。X節水。予定水深Yメートル。",
-      "enAccept": [
-        "Anchoring instruction. Starboard anchor, X shackles in the water. Charted depth Y meters."
-      ]
-    },
-    {
-      "en": "Walk back port anchor half a shackle.",
-      "ja": "左舷錨を半節巻き出せ。",
-      "enAccept": [
-        "Walk out port anchor half a shackle."
-      ]
-    },
-    {
-      "en": "Walk back port anchor one shackle.",
-      "ja": "左舷錨を1節巻き出せ。",
-      "enAccept": [
-        "Walk out port anchor one shackle."
-      ]
-    },
-    {
-      "en": "Walk back port anchor until the water's edge.",
-      "ja": "左舷錨を水面まで巻き出せ。",
-      "enAccept": [
-        "Walk out port anchor until the water's edge."
+        "Anchoring instruction. Starboard anchor, 5 shackles in the water. Charted depth 5 meters."
       ]
     },
     {
@@ -169,23 +124,12 @@
       ]
     },
     {
-      "en": "Stand by port anchor for letting go.",
-      "ja": "左舷錨準備。"
-    },
-    {
       "en": "Stand by starboard anchor for letting go.",
       "ja": "右舷錨準備。"
     },
     {
       "en": "Stand by both anchors for letting go.",
       "ja": "両舷錨準備。"
-    },
-    {
-      "en": "Port anchor ready for letting go. Bridge understood. Stand by.",
-      "ja": "左舷錨準備完了、ブリッジ了解。待機せよ。",
-      "enAccept": [
-        "Port anchor ready. Bridge understood. Stand by."
-      ]
     },
     {
       "en": "Starboard anchor ready for letting go. Bridge understood. Stand by.",
@@ -213,8 +157,8 @@
       "ja": "エコーサウンダのスイッチ入れろ。エコーサウンダ、スイッチ入れ。"
     },
     {
-      "en": "What is the depth? The depth is X meters.",
-      "ja": "水深は？水深はXメートルです。"
+      "en": "What is the depth? The depth is 5 meters.",
+      "ja": "水深は？水深は5メートルです。"
     },
     {
       "en": "Report if she does not answer the wheel.",
@@ -326,23 +270,19 @@
       "ja": "クロスベアリングで錨位を確定せよ。"
     },
     {
-      "en": "Put X shackles in the water and hold on cable.",
-      "ja": "X節水で錨鎖を止めよ。"
+      "en": "Put 5 shackles in the water and hold on cable.",
+      "ja": "5節水で錨鎖を止めよ。"
     },
     {
-      "en": "X shackles in the water. Holding on cable.",
-      "ja": "X節水で錨鎖を止めています。",
+      "en": "5 shackles in the water. Holding on cable.",
+      "ja": "5節水で錨鎖を止めています。",
       "jaAccept": [
-        "X節水。"
+        "5節水。"
       ]
     },
     {
       "en": "Vessel brought up, Sir.",
       "ja": "ブロートアップ・アンカー。"
-    },
-    {
-      "en": "Make fast port cable. Port cable made fast, Sir.",
-      "ja": "メイクファーストポートケーブル。"
     },
     {
       "en": "Make fast starboard cable. Starboard cable made fast, Sir.",
@@ -360,19 +300,8 @@
       ]
     },
     {
-      "en": "Stand by port anchor for heaving up.",
-      "ja": "左舷錨、巻き上げ用意。"
-    },
-    {
       "en": "Stand by starboard anchor for heaving up.",
       "ja": "右舷錨、巻き上げ用意。"
-    },
-    {
-      "en": "Port anchor is ready for heaving up, Sir.",
-      "ja": "左舷錨、巻き上げ準備完了です。",
-      "enAccept": [
-        "Port anchor ready for heaving up, Sir."
-      ]
     },
     {
       "en": "Starboard anchor is ready for heaving up, Sir.",
@@ -384,10 +313,6 @@
     {
       "en": "Start GS pump. GS pump started.",
       "ja": "GSポンプ起動。GSポンプ起動しました。"
-    },
-    {
-      "en": "Heave up port anchor.",
-      "ja": "左舷錨、巻き上げ。"
     },
     {
       "en": "Heave up starboard anchor.",
@@ -403,43 +328,43 @@
       ]
     },
     {
-      "en": "The cable is leading X o'clock, becoming slack.",
-      "ja": "X時の方向、ゆるんできています。",
+      "en": "The cable is leading 5 o'clock, becoming slack.",
+      "ja": "5時の方向、ゆるんできています。",
       "enAccept": [
-        "The cable is leading X o'clock, getting slack.",
-        "The cable is leading X o'clock, slack.",
-        "The cable leading X o'clock, becoming slack.",
-        "The cable leading X o'clock, getting slack.",
-        "The cable leading X o'clock, slack.",
-        "cable is leading X o'clock, becoming slack.",
-        "cable is leading X o'clock, getting slack.",
-        "cable is leading X o'clock, slack.",
-        "cable leading X o'clock, becoming slack.",
-        "cable leading X o'clock, getting slack.",
-        "cable leading X o'clock, slack."
+        "The cable is leading 5 o'clock, getting slack.",
+        "The cable is leading 5 o'clock, slack.",
+        "The cable leading 5 o'clock, becoming slack.",
+        "The cable leading 5 o'clock, getting slack.",
+        "The cable leading 5 o'clock, slack.",
+        "cable is leading 5 o'clock, becoming slack.",
+        "cable is leading 5 o'clock, getting slack.",
+        "cable is leading 5 o'clock, slack.",
+        "cable leading 5 o'clock, becoming slack.",
+        "cable leading 5 o'clock, getting slack.",
+        "cable leading 5 o'clock, slack."
       ],
       "jaAccept": [
-        "X時の方向、ゆるんでいます。"
+        "5時の方向、ゆるんでいます。"
       ]
     },
     {
-      "en": "The cable is leading X o'clock, becoming tight.",
-      "ja": "X時の方向、張ってきています。",
+      "en": "The cable is leading 5 o'clock, becoming tight.",
+      "ja": "5時の方向、張ってきています。",
       "enAccept": [
-        "The cable is leading X o'clock, getting tight.",
-        "The cable is leading X o'clock, tight.",
-        "The cable leading X o'clock, becoming tight.",
-        "The cable leading X o'clock, getting tight.",
-        "The cable leading X o'clock, tight.",
-        "cable is leading X o'clock, becoming tight.",
-        "cable is leading X o'clock, getting tight.",
-        "cable is leading X o'clock, tight.",
-        "cable leading X o'clock, becoming tight.",
-        "cable leading X o'clock, getting tight.",
-        "cable leading X o'clock, tight."
+        "The cable is leading 5 o'clock, getting tight.",
+        "The cable is leading 5 o'clock, tight.",
+        "The cable leading 5 o'clock, becoming tight.",
+        "The cable leading 5 o'clock, getting tight.",
+        "The cable leading 5 o'clock, tight.",
+        "cable is leading 5 o'clock, becoming tight.",
+        "cable is leading 5 o'clock, getting tight.",
+        "cable is leading 5 o'clock, tight.",
+        "cable leading 5 o'clock, becoming tight.",
+        "cable leading 5 o'clock, getting tight.",
+        "cable leading 5 o'clock, tight."
       ],
       "jaAccept": [
-        "X時の方向、張っています。"
+        "5時の方向、張っています。"
       ]
     },
     {
@@ -447,12 +372,12 @@
       "ja": "錨鎖の方向は？"
     },
     {
-      "en": "The cable is leading X o'clock.",
-      "ja": "錨鎖の方向はX時です。",
+      "en": "The cable is leading 5 o'clock.",
+      "ja": "錨鎖の方向は5時です。",
       "enAccept": [
-        "The cable leading X o'clock.",
-        "cable is leading X o'clock.",
-        "cable leading X o'clock."
+        "The cable leading 5 o'clock.",
+        "cable is leading 5 o'clock.",
+        "cable leading 5 o'clock."
       ]
     },
     {
@@ -654,228 +579,128 @@
       ]
     },
     {
-      "en": "There is a crossing vessel X points on our port bow.",
-      "ja": "左舷Xポイントに横切り船です。",
+      "en": "There is a crossing vessel 5 points on our starboard bow.",
+      "ja": "右舷5ポイントに横切り船です。",
       "enAccept": [
-        "There is crossing vessel X points on our port bow.",
-        "a crossing vessel X points on our port bow.",
-        "crossing vessel X points on our port bow."
+        "There is crossing vessel 5 points on our starboard bow.",
+        "a crossing vessel 5 points on our starboard bow.",
+        "crossing vessel 5 points on our starboard bow."
       ]
     },
     {
-      "en": "There is a crossing vessel X points on our starboard bow.",
-      "ja": "右舷Xポイントに横切り船です。",
+      "en": "There is a crossing vessel 5 degrees on our starboard bow.",
+      "ja": "右舷5度に横切り船です。",
       "enAccept": [
-        "There is crossing vessel X points on our starboard bow.",
-        "a crossing vessel X points on our starboard bow.",
-        "crossing vessel X points on our starboard bow."
+        "There is crossing vessel 5 degrees on our starboard bow.",
+        "a crossing vessel 5 degrees on our starboard bow.",
+        "crossing vessel 5 degrees on our starboard bow."
       ]
     },
     {
-      "en": "There is a crossing vessel X degrees on our port bow.",
-      "ja": "左舷X度に横切り船です。",
+      "en": "There is a meeting vessel 5 points on our starboard bow.",
+      "ja": "右舷5ポイントに反航船です。",
       "enAccept": [
-        "There is crossing vessel X degrees on our port bow.",
-        "a crossing vessel X degrees on our port bow.",
-        "crossing vessel X degrees on our port bow."
+        "There is meeting vessel 5 points on our starboard bow.",
+        "a meeting vessel 5 points on our starboard bow.",
+        "meeting vessel 5 points on our starboard bow."
       ]
     },
     {
-      "en": "There is a crossing vessel X degrees on our starboard bow.",
-      "ja": "右舷X度に横切り船です。",
+      "en": "There is a meeting vessel 5 degrees on our starboard bow.",
+      "ja": "右舷5度に反航船です。",
       "enAccept": [
-        "There is crossing vessel X degrees on our starboard bow.",
-        "a crossing vessel X degrees on our starboard bow.",
-        "crossing vessel X degrees on our starboard bow."
+        "There is meeting vessel 5 degrees on our starboard bow.",
+        "a meeting vessel 5 degrees on our starboard bow.",
+        "meeting vessel 5 degrees on our starboard bow."
       ]
     },
     {
-      "en": "There is a meeting vessel X points on our port bow.",
-      "ja": "左舷Xポイントに反航船です。",
+      "en": "There is an overtaking vessel 5 points on our starboard quarter.",
+      "ja": "右舷後方より5ポイントに追い越し船です。",
       "enAccept": [
-        "There is meeting vessel X points on our port bow.",
-        "a meeting vessel X points on our port bow.",
-        "meeting vessel X points on our port bow."
+        "There is overtaking vessel 5 points on our starboard quarter.",
+        "an overtaking vessel 5 points on our starboard quarter.",
+        "overtaking vessel 5 points on our starboard quarter.",
+        "There is a overtaking vessel 5 points on our starboard quarter."
       ]
     },
     {
-      "en": "There is a meeting vessel X points on our starboard bow.",
-      "ja": "右舷Xポイントに反航船です。",
+      "en": "There is an overtaking vessel 5 degrees on our starboard quarter.",
+      "ja": "右舷後方より5度に追い越し船です。",
       "enAccept": [
-        "There is meeting vessel X points on our starboard bow.",
-        "a meeting vessel X points on our starboard bow.",
-        "meeting vessel X points on our starboard bow."
+        "There is overtaking vessel 5 degrees on our starboard quarter.",
+        "an overtaking vessel 5 degrees on our starboard quarter.",
+        "overtaking vessel 5 degrees on our starboard quarter.",
+        "There is a overtaking vessel 5 degrees on our starboard quarter."
       ]
     },
     {
-      "en": "There is a meeting vessel X degrees on our port bow.",
-      "ja": "左舷X度に反航船です。",
+      "en": "There is a same-way vessel 5 points on our starboard quarter.",
+      "ja": "右舷後方より5ポイントに同航船です。",
       "enAccept": [
-        "There is meeting vessel X degrees on our port bow.",
-        "a meeting vessel X degrees on our port bow.",
-        "meeting vessel X degrees on our port bow."
+        "There is same-way vessel 5 points on our starboard quarter.",
+        "a same-way vessel 5 points on our starboard quarter.",
+        "same-way vessel 5 points on our starboard quarter."
       ]
     },
     {
-      "en": "There is a meeting vessel X degrees on our starboard bow.",
-      "ja": "右舷X度に反航船です。",
+      "en": "There is a same-way vessel 5 degrees on our starboard quarter.",
+      "ja": "右舷後方より5度に同航船です。",
       "enAccept": [
-        "There is meeting vessel X degrees on our starboard bow.",
-        "a meeting vessel X degrees on our starboard bow.",
-        "meeting vessel X degrees on our starboard bow."
+        "There is same-way vessel 5 degrees on our starboard quarter.",
+        "a same-way vessel 5 degrees on our starboard quarter.",
+        "same-way vessel 5 degrees on our starboard quarter."
       ]
     },
     {
-      "en": "There is an overtaking vessel X points on our port quarter.",
-      "ja": "左舷後方よりXポイントに追い越し船です。",
+      "en": "There is a vessel 5 points abaft our starboard beam.",
+      "ja": "本船の右舷正横後5ポイントに船舶。",
       "enAccept": [
-        "There is overtaking vessel X points on our port quarter.",
-        "an overtaking vessel X points on our port quarter.",
-        "overtaking vessel X points on our port quarter.",
-        "There is a overtaking vessel X points on our port quarter."
+        "There is vessel 5 points abaft our starboard beam.",
+        "a vessel 5 points abaft our starboard beam.",
+        "vessel 5 points abaft our starboard beam."
       ]
     },
     {
-      "en": "There is an overtaking vessel X points on our starboard quarter.",
-      "ja": "右舷後方よりXポイントに追い越し船です。",
+      "en": "There is a vessel 5 degrees abaft our starboard beam.",
+      "ja": "本船の右舷正横後5度に船舶。",
       "enAccept": [
-        "There is overtaking vessel X points on our starboard quarter.",
-        "an overtaking vessel X points on our starboard quarter.",
-        "overtaking vessel X points on our starboard quarter.",
-        "There is a overtaking vessel X points on our starboard quarter."
+        "There is vessel 5 degrees abaft our starboard beam.",
+        "a vessel 5 degrees abaft our starboard beam.",
+        "vessel 5 degrees abaft our starboard beam."
       ]
     },
     {
-      "en": "There is an overtaking vessel X degrees on our port quarter.",
-      "ja": "左舷後方よりX度に追い越し船です。",
-      "enAccept": [
-        "There is overtaking vessel X degrees on our port quarter.",
-        "an overtaking vessel X degrees on our port quarter.",
-        "overtaking vessel X degrees on our port quarter.",
-        "There is a overtaking vessel X degrees on our port quarter."
-      ]
+      "en": "5 is on our starboard beam.",
+      "ja": "右舷正横に5。"
     },
     {
-      "en": "There is an overtaking vessel X degrees on our starboard quarter.",
-      "ja": "右舷後方よりX度に追い越し船です。",
-      "enAccept": [
-        "There is overtaking vessel X degrees on our starboard quarter.",
-        "an overtaking vessel X degrees on our starboard quarter.",
-        "overtaking vessel X degrees on our starboard quarter.",
-        "There is a overtaking vessel X degrees on our starboard quarter."
-      ]
+      "en": "We are ahead of 5.",
+      "ja": "本船は5の前方です。"
     },
     {
-      "en": "There is a same-way vessel X points on our port quarter.",
-      "ja": "左舷後方よりXポイントに同航船です。",
-      "enAccept": [
-        "There is same-way vessel X points on our port quarter.",
-        "a same-way vessel X points on our port quarter.",
-        "same-way vessel X points on our port quarter."
-      ]
+      "en": "We are abeam of 5.",
+      "ja": "本船は5の正横です。"
     },
     {
-      "en": "There is a same-way vessel X points on our starboard quarter.",
-      "ja": "右舷後方よりXポイントに同航船です。",
-      "enAccept": [
-        "There is same-way vessel X points on our starboard quarter.",
-        "a same-way vessel X points on our starboard quarter.",
-        "same-way vessel X points on our starboard quarter."
-      ]
+      "en": "We are astern of 5.",
+      "ja": "本船は5の後方です。"
     },
     {
-      "en": "There is a same-way vessel X degrees on our port quarter.",
-      "ja": "左舷後方よりX度に同航船です。",
-      "enAccept": [
-        "There is same-way vessel X degrees on our port quarter.",
-        "a same-way vessel X degrees on our port quarter.",
-        "same-way vessel X degrees on our port quarter."
-      ]
-    },
-    {
-      "en": "There is a same-way vessel X degrees on our starboard quarter.",
-      "ja": "右舷後方よりX度に同航船です。",
-      "enAccept": [
-        "There is same-way vessel X degrees on our starboard quarter.",
-        "a same-way vessel X degrees on our starboard quarter.",
-        "same-way vessel X degrees on our starboard quarter."
-      ]
-    },
-    {
-      "en": "There is a vessel X points abaft our port beam.",
-      "ja": "本船の左舷正横後Xポイントに船舶。",
-      "enAccept": [
-        "There is vessel X points abaft our port beam.",
-        "a vessel X points abaft our port beam.",
-        "vessel X points abaft our port beam."
-      ]
-    },
-    {
-      "en": "There is a vessel X points abaft our starboard beam.",
-      "ja": "本船の右舷正横後Xポイントに船舶。",
-      "enAccept": [
-        "There is vessel X points abaft our starboard beam.",
-        "a vessel X points abaft our starboard beam.",
-        "vessel X points abaft our starboard beam."
-      ]
-    },
-    {
-      "en": "There is a vessel X degrees abaft our port beam.",
-      "ja": "本船の左舷正横後X度に船舶。",
-      "enAccept": [
-        "There is vessel X degrees abaft our port beam.",
-        "a vessel X degrees abaft our port beam.",
-        "vessel X degrees abaft our port beam."
-      ]
-    },
-    {
-      "en": "There is a vessel X degrees abaft our starboard beam.",
-      "ja": "本船の右舷正横後X度に船舶。",
-      "enAccept": [
-        "There is vessel X degrees abaft our starboard beam.",
-        "a vessel X degrees abaft our starboard beam.",
-        "vessel X degrees abaft our starboard beam."
-      ]
-    },
-    {
-      "en": "X is on our port beam.",
-      "ja": "左舷正横にX。"
-    },
-    {
-      "en": "X is on our starboard beam.",
-      "ja": "右舷正横にX。"
-    },
-    {
-      "en": "We are ahead of X.",
-      "ja": "本船はXの前方です。"
-    },
-    {
-      "en": "We are abeam of X.",
-      "ja": "本船はXの正横です。"
-    },
-    {
-      "en": "We are astern of X.",
-      "ja": "本船はXの後方です。"
-    },
-    {
-      "en": "X is dead ahead of us.",
-      "ja": "Xが正船首にあります。"
-    },
-    {
-      "en": "Vessel astern of us will overtake us on our port side.",
-      "ja": "本船の後方の船舶は本船の左舷側を追い越します。"
+      "en": "5 is dead ahead of us.",
+      "ja": "5が正船首にあります。"
     },
     {
       "en": "Vessel astern of us will overtake us on our starboard side.",
       "ja": "本船の後方の船舶は本船の右舷側を追い越します。"
     },
     {
-      "en": "X will cross ahead of us.",
-      "ja": "Xは本船の前を横切ります。"
+      "en": "5 will cross ahead of us.",
+      "ja": "5は本船の前を横切ります。"
     },
     {
-      "en": "X will pass astern of us.",
-      "ja": "Xは本船のともをかわります。"
+      "en": "5 will pass astern of us.",
+      "ja": "5は本船のともをかわります。"
     },
     {
       "en": "Vessel ahead of us is on opposite course.",
@@ -885,20 +710,20 @@
       ]
     },
     {
-      "en": "X is on the same course.",
-      "ja": "Xは同航船だ。"
+      "en": "5 is on the same course.",
+      "ja": "5は同航船だ。"
     },
     {
-      "en": "X is past and clear.",
-      "ja": "Xは航過しました。"
+      "en": "5 is past and clear.",
+      "ja": "5は航過しました。"
     },
     {
       "en": "Let me brief you before handing over the watch.",
       "ja": "当直引継ぎを行います。"
     },
     {
-      "en": "Our present course and speed is X degrees and Y knots.",
-      "ja": "現在のコースとスピードはX度、Yノット。"
+      "en": "Our present course and speed is 5 degrees and 5 knots.",
+      "ja": "現在のコースとスピードは5度、5ノット。"
     },
     {
       "en": "Crossing vessel 3 points on our port bow. Its bearing is changing forward. It will cross ahead of us.",

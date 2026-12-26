@@ -30,12 +30,23 @@
     「解説」では海事英語とSMCPの要点を、「シナリオ一覧」では出題されるすべてのシナリオとフレーズを公開しています。
   </p>
 
-  <div class="ship-info">
+  <!-- 汐路丸の説明：船舶・VTS・ランダム・Listening Test を選んだときだけ表示（script は下の小さなスクリプトで切り替え） -->
+  <div class="ship-info" id="ship-info" style="display:none;">
     あなたは汐路丸（Shiojimaru）です。<br>
     コールサインは 7KJH（Seven, Kilo, Juliet, Hotel）です。<br>
     練習したい訓練モードのボタンを選んでから、入力・送信してください。<br>
     アクセントのボタンを選ぶと、選択したアクセントで音声が流れます。<br>
     「Say again」と返ってきた場合は、自分の送信内容を見直してください。
+  </div>
+
+  <!-- 投錨・抜錨／出入港を選んだときだけ表示する使い方 -->
+  <div class="ship-info" id="mode-info" style="display:none;">
+    フレーズ練習の使い方です。<br>
+    問題の文を見て（または聞いて）、答えを入力し、送信してください。<br>
+    答えを送信すると、次の問題に進みます（リスニング以外は自動で進みます）。<br>
+    リスニングの問題では「Say again」で聞き直し、「Slower」でゆっくり再生できます。<br>
+    リスニングの問題では、答えを送信したあと「次の問題へ」を押して次に進みます。<br>
+    学籍番号を入力すると、練習内容が記録されます。
   </div>
 
   <!-- 学籍番号 -->
@@ -171,5 +182,23 @@
 <script src="script.js"></script>
 <script src="practice.js"></script>
 <script src="exam.js"></script>
+
+<!-- 説明文の切り替え：訓練モードのボタンに応じて、汐路丸の説明か使い方を表示する -->
+<script>
+  (function () {
+    var shipInfo = document.getElementById('ship-info');
+    var modeInfo = document.getElementById('mode-info');
+    var roleSelect = document.getElementById('role-select');
+    var shipModes = ['ship-button', 'vts-button', 'random-button', 'listening-button'];
+    var practiceModes = ['anchor-button', 'harbor-button'];
+
+    roleSelect.addEventListener('click', function (event) {
+      var button = event.target.closest('.role-button');
+      if (!button) return;
+      shipInfo.style.display = shipModes.indexOf(button.id) !== -1 ? '' : 'none';
+      modeInfo.style.display = practiceModes.indexOf(button.id) !== -1 ? '' : 'none';
+    });
+  })();
+</script>
 </body>
 </html>

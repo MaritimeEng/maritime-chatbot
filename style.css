@@ -789,3 +789,22 @@ body.copy-paste-ban .chat-box {
   .exam-banner-title { width: 100%; text-align: center; }
   #exam-box .doc-table { display: block; overflow-x: auto; }
 }
+
+/* フレーズ練習：聞き直し・ゆっくり・次へのボタン */
+.listen-button,
+.next-button {
+  margin: 10px 10px 0 0;
+  padding: 12px 20px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.listen-button { background-color: #1976d2; }
+.listen-button:hover { background-color: #0d47a1; }
+.next-button { background-color: #43a047; }
+.next-button:hover { background-color: #2e7d32; }
+.listen-button:disabled,
+.next-button:disabled { opacity: 0.5; cursor: default; }

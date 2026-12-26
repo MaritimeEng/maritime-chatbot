@@ -191,13 +191,47 @@ def build(rows):
         out += expand(en, ja, note, extra)
     return out
 
-anchor, harbor = build(ANCHOR), build(HARBOR)
+# ---- 2026年12月の変更 ----
+# 1) 左舷（port / left）の問題は、対応する右舷（starboard / right）の問題が
+#    あるものだけ削除する（学生から「左右の違いだけの問題が続く」と指摘があったため）
+# 2) X・Y は数字の 5 に置き換える
+def swap_side(e):
+    e = re.sub(r"\bport\b", "starboard", e)
+    e = re.sub(r"\bPort\b", "Starboard", e)
+    e = re.sub(r"\bleft\b", "right", e)
+    e = re.sub(r"\bLeft\b", "Right", e)
+    return e
+
+def drop_left_duplicates(items):
+    ens = {x["en"] for x in items}
+    kept = []
+    for x in items:
+        if re.search(r"\b(port|Port|left|Left)\b", x["en"]) and swap_side(x["en"]) in ens:
+            continue
+        kept.append(x)
+    return kept
+
+def replace_xy(items):
+    for x in items:
+        x["en"] = re.sub(r"\b[XY]\b", "5", x["en"])
+        x["ja"] = x["ja"].replace("X", "5").replace("Y", "5")
+        if "note" in x:
+            x["note"] = re.sub(r"\b[XY]\b", "5", x["note"])
+        if "enAccept" in x:
+            x["enAccept"] = [re.sub(r"\b[XY]\b", "5", v) for v in x["enAccept"]]
+        if "jaAccept" in x:
+            x["jaAccept"] = [v.replace("X", "5").replace("Y", "5") for v in x["jaAccept"]]
+    return items
+
+anchor = replace_xy(drop_left_duplicates(build(ANCHOR)))
+harbor = replace_xy(drop_left_duplicates(build(HARBOR)))
 data = {
   "_note": "揚投錨実習フレーズ（Word）から変換。[] の選択肢は問題ごとに展開済み。enAccept / jaAccept は正解として認める別の言い方（省略形・言い換え）。",
   "anchor": anchor,
   "harbor": harbor
 }
-json.dump(data, open("/mnt/user-data/outputs/maritime-english-system/phrases.json", "w"), ensure_ascii=False, indent=2)
+# 出力先: このスクリプトと同じフォルダの phrases.json
+json.dump(data, open("phrases.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(f"原文: 投錨・抜錨 {len(ANCHOR)} 行 → {len(anchor)} 問（{-(-len(anchor)//15)} セット）")
 print(f"原文: 出入港・当直 {len(HARBOR)} 行 → {len(harbor)} 問（{-(-len(harbor)//15)} セット）")
 for x in anchor[:4] + anchor[20:23]:

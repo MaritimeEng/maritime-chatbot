@@ -355,7 +355,7 @@
   }
 
   function listenButton(label, onClick) {
-    const b = el("button", { type: "button", class: "mini-button" }, label);
+    const b = el("button", { type: "button", class: "listen-button" }, label);
     b.addEventListener("click", onClick);
     return b;
   }
@@ -446,7 +446,7 @@
     clearTimeout(state.nextTimer);
     if (q && q.type === "listen") {
       const row = appendMessage("reply-message hint", "", "");
-      const btn = el("button", { type: "button", class: "mini-button next-button" }, "次の問題へ");
+      const btn = el("button", { type: "button", class: "next-button" }, "次の問題へ");
       btn.addEventListener("click", () => {
         btn.disabled = true;
         state.pos++;
