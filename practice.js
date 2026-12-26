@@ -15,7 +15,6 @@
 (function () {
   const SET_SIZE = 15;
   const MISTAKE_KEY = "phraseMistakes";
-  const NEXT_QUESTION_DELAY_MS = 1200;
 
   const CATEGORIES = {
     anchor: {
@@ -134,9 +133,26 @@
       .trim();
   }
 
-  // 英文は script.js の normalize に加え、引用符の有無も無視する
-  function normalizeEn(text) {
-    return normalize(String(text || "").replace(/["\u201C\u201D]/g, ""));
+  // 英文の比較用の正規化
+  //  ・大文字小文字、引用符、句読点（. , ! ? など）の有無は無視
+  //  ・don't と dont のようなアポストロフィの有無は無視
+  //  ・語と語の区切り（空白・ハイフン・スラッシュ）は、語の並びとして比べる
+  function tokenizeEn(text) {
+    return String(text || "")
+      .normalize("NFKC")
+      .toLowerCase()
+      .replace(/[\u2018\u2019\u02BC'`"\u201C\u201D]/g, "")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  }
+
+  // 語の並びが同じなら一致。空白を除いた綴りが同じ場合も一致とする（例: stand by と standby）。
+  // ただし数字を含む場合は綴りの比較をしない（3.5 と 35 を区別するため）
+  function sameEn(a, b) {
+    const x = tokenizeEn(a), y = tokenizeEn(b);
+    if (x === y) return true;
+    if (/\p{N}/u.test(x) || /\p{N}/u.test(y)) return false;
+    return x.replace(/ /g, "") === y.replace(/ /g, "");
   }
 
   function isCorrect(item, type, answer) {
@@ -144,8 +160,7 @@
       const a = normalizeJa(answer);
       return [item.ja].concat(item.accept).some(x => normalizeJa(x) === a);
     }
-    const a = normalizeEn(answer);
-    return [item.en].concat(item.enAccept || []).some(x => normalizeEn(x) === a);
+    return [item.en].concat(item.enAccept || []).some(x => sameEn(x, answer));
   }
 
   // =====================================================
@@ -332,9 +347,25 @@
       appendMessage("reply-message", "", "英語に訳して入力してください。");
     } else {
       appendMessage("reply-message vts", head, "（音声を聞いてください）");
-      appendMessage("reply-message", "", "聞こえた英文を入力してください。Say again / Slower please も使えます。");
+      const row = appendMessage("reply-message", "", "聞こえた英文を入力してください。聞き直しは下のボタンでもできます。");
+      row.appendChild(listenButton("Say again", () => replayListening(q, false)));
+      row.appendChild(listenButton("Slower", () => replayListening(q, true)));
       explainSpeakFailure(speak(q.item.en));
     }
+  }
+
+  function listenButton(label, onClick) {
+    const b = el("button", { type: "button", class: "mini-button" }, label);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  // ボタンからの聞き直し・ゆっくり再生（回答後や別の問題のボタンでは動かさない）
+  function replayListening(q, slower) {
+    const cur = current();
+    if (!cur || state.answered || cur.letter !== q.letter || cur.index !== q.index) return;
+    if (slower) speakingRate = Math.max(MIN_RATE, +(speakingRate - 0.3).toFixed(1));
+    explainSpeakFailure(speak(q.item.en));
   }
 
   function handleInput(message) {
@@ -365,7 +396,7 @@
     if (ok) {
       state.correct++;
       appendMessage("reply-message", "Correct!", "");
-      scheduleNext();
+      scheduleNext(q);
       return;
     }
 
@@ -389,7 +420,7 @@
         row.appendChild(btn);
       }
     }
-    scheduleNext();
+    scheduleNext(q);
   }
 
   function record(q, message, ok, source, pastes, response) {
@@ -407,8 +438,23 @@
     });
   }
 
-  function scheduleNext() {
+  // リスニング問題は、「次の問題へ」を押すまで次に進まない（音声を聞き直し、正答を確認できるように）
+  // それ以外の問題は、従来どおり少し待ってから自動で次に進む
+  const NEXT_QUESTION_DELAY_MS = 1200;
+
+  function scheduleNext(q) {
     clearTimeout(state.nextTimer);
+    if (q && q.type === "listen") {
+      const row = appendMessage("reply-message hint", "", "");
+      const btn = el("button", { type: "button", class: "mini-button next-button" }, "次の問題へ");
+      btn.addEventListener("click", () => {
+        btn.disabled = true;
+        state.pos++;
+        ask();
+      });
+      row.appendChild(btn);
+      return;
+    }
     state.nextTimer = setTimeout(() => { state.pos++; ask(); }, NEXT_QUESTION_DELAY_MS);
   }
 
@@ -453,7 +499,8 @@
       return q ? `${cat} / ${questionId(q.letter, q.index)}（${state.pos + 1}/${state.queue.length}）` : `${cat} / 出題形式とセットを選択してください`;
     },
     // テストや開発用
-    _expandItem: expandItem
+    _expandItem: expandItem,
+    _isCorrect: isCorrect
   };
 
   // 起動時に読み込んでおく
