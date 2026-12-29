@@ -231,6 +231,15 @@ async function search() {
     renderTable($("search-table"), ["利用日時", "相手役", "シナリオ", "入力方法", "Paste Count", "Device ID", "応答"],
       r.rows.map(x => [x.time, x.opponent, x.scenario, x.inputMethod, x.pasteCount, x.deviceId, x.response]),
       "この学籍番号の利用履歴はありません。");
+
+    // 練習の正答率（問題別は正答率の低い順）
+    const pr = r.practice;
+    $("search-practice").textContent = pr.answered
+      ? `練習の正答率: ${pr.rate}%（正解 ${pr.correct} / 解答 ${pr.answered}）`
+      : "練習モードの記録はありません。";
+    renderTable($("search-questions"), ["問題ID", "解答数", "正解数", "正答率"],
+      pr.questions.map(q => [q.questionId, q.total, q.correct, q.rate + "%"]),
+      "練習モードの記録はありません。");
   } catch (e) {
     $("search-summary").textContent = e.message;
   } finally {
@@ -275,11 +284,86 @@ async function classMonitor() {
   }
 }
 
+// ---------- 練習問題別正答率 ----------
+let practiceData = null;
+
+async function loadPractice() {
+  const btn = $("practice-button");
+  setBusy(btn, true);
+  try {
+    practiceData = await api("practiceQuestions", {
+      fromDate: $("practice-from").value, toDate: $("practice-to").value
+    });
+    $("practice-generated-at").textContent =
+      `集計日時: ${practiceData.generatedAt}　解答数 ${practiceData.answered}　学生 ${practiceData.studentCount} 名`;
+    renderPracticeQuestions();
+  } catch (e) {
+    if (e.message !== "unauthorized") $("practice-generated-at").textContent = e.message;
+  } finally {
+    setBusy(btn, false);
+  }
+}
+
+function renderPracticeQuestions() {
+  if (!practiceData) return;
+  const cat = $("practice-category").value;
+  const rows = practiceData.questions.filter(q => !cat || q.questionId.charAt(0) === cat);
+  renderTable($("practice-question-table"), ["問題ID", "解答数", "正解数", "正答率"],
+    rows.map(q => [q.questionId, q.total, q.correct, q.rate + "%"]),
+    "練習の記録がありません。");
+}
+
+// ---------- 課題確認（名簿照合） ----------
+async function rangeCheck() {
+  const btn = $("range-button");
+  setBusy(btn, true);
+  try {
+    const r = await api("rangeCheck", {
+      fromDate: $("range-from-date").value, fromTime: $("range-from-time").value,
+      toDate: $("range-to-date").value, toTime: $("range-to-time").value
+    });
+    const correct = r.users.reduce((sum, u) => sum + u.practiceCorrect, 0);
+    const answered = r.users.reduce((sum, u) => sum + u.practiceAnswered, 0);
+    $("range-summary").textContent = `${r.range}　利用者 ${r.users.length} 名` +
+      (r.rosterLoaded ? `　／　未利用者 ${r.nonUsers.length} 名` : "") +
+      (answered ? `　／　練習の正答率 ${Math.round(correct / answered * 1000) / 10}%` : "");
+
+    renderTable($("range-users"),
+      ["学籍番号", "練習の正答率", "練習の解答数", "送信数", "貼り付け合計", "最初", "最後"],
+      r.users.map(u => [u.studentId, u.rate == null ? "-" : u.rate + "%", u.practiceAnswered, u.count,
+        u.pasteTotal, u.first, u.last]),
+      "この期間の利用者はいません。");
+
+    const box = $("range-nonusers");
+    box.textContent = "";
+    const p = document.createElement("p");
+    if (!r.rosterLoaded) {
+      p.textContent = "未利用者を表示するには、スプレッドシートに「名簿」シートを作成し、A列に学籍番号を入力してください。";
+    } else {
+      p.textContent = r.nonUsers.length ? r.nonUsers.join("、") : "全員が利用しています。";
+    }
+    box.appendChild(p);
+    if (r.notInRoster && r.notInRoster.length) {
+      const warn = document.createElement("p");
+      warn.className = "admin-error";
+      warn.textContent = `名簿にない学籍番号: ${r.notInRoster.join("、")}（入力ミスの可能性があります）`;
+      box.appendChild(warn);
+    }
+  } catch (e) {
+    $("range-summary").textContent = e.message;
+  } finally {
+    setBusy(btn, false);
+  }
+}
+
 // ---------- 初期化 ----------
 document.addEventListener("DOMContentLoaded", () => {
   const today = new Date();
   const pad = n => String(n).padStart(2, "0");
-  $("class-date").value = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  const todayText = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+  $("class-date").value = todayText;
+  $("range-from-date").value = todayText;
+  $("range-to-date").value = todayText;
 
   $("login-button").addEventListener("click", login);
   $("admin-password").addEventListener("keydown", e => { if (e.key === "Enter") login(); });
@@ -291,6 +375,9 @@ document.addEventListener("DOMContentLoaded", () => {
   $("search-button").addEventListener("click", search);
   $("search-id").addEventListener("keydown", e => { if (e.key === "Enter") search(); });
   $("class-button").addEventListener("click", classMonitor);
+  $("practice-button").addEventListener("click", loadPractice);
+  $("practice-category").addEventListener("change", renderPracticeQuestions);
+  $("range-button").addEventListener("click", rangeCheck);
 
   if (token) showMain().catch(() => {}); else showLogin();
 });

@@ -88,6 +88,9 @@
         <button type="button" id="search-button" class="send-button">検索</button>
       </div>
       <div id="search-summary"></div>
+      <div id="search-practice" class="admin-note"></div>
+      <h4>練習の問題別（正答率の低い順）</h4>
+      <div class="table-wrap"><table id="search-questions"></table></div>
       <div class="table-wrap"><table id="search-table"></table></div>
     </section>
 
@@ -109,6 +112,50 @@
         <select id="exam-filter"><option value="">すべて</option></select>
       </div>
       <div class="table-wrap"><table id="exam-question-table"></table></div>
+    </section>
+
+    <!-- 練習問題別正答率 -->
+    <section class="admin-section">
+      <h3>練習問題別正答率</h3>
+      <p class="admin-note">練習モードの記録です（正答率の低い順）。テスト用の学籍番号は集計から除いています。</p>
+      <div class="admin-row">
+        <label for="practice-from">期間:</label>
+        <input type="date" id="practice-from">
+        <span>〜</span>
+        <input type="date" id="practice-to">
+        <label for="practice-category">種類:</label>
+        <select id="practice-category">
+          <option value="">すべて</option>
+          <option value="A">A（投錨・抜錨 和訳）</option>
+          <option value="B">B（投錨・抜錨 英訳）</option>
+          <option value="C">C（投錨・抜錨 リスニング）</option>
+          <option value="D">D（出入港・当直引き継ぎ）</option>
+          <option value="E">E（出入港・当直引き継ぎ）</option>
+          <option value="F">F（出入港・当直引き継ぎ）</option>
+        </select>
+        <button type="button" id="practice-button" class="mini-button">表示</button>
+      </div>
+      <div id="practice-generated-at" class="admin-note"></div>
+      <div class="table-wrap"><table id="practice-question-table"></table></div>
+    </section>
+
+    <!-- 課題確認（名簿照合） -->
+    <section class="admin-section">
+      <h3>課題確認（名簿照合）</h3>
+      <p class="admin-note">指定した期間に、名簿の学生が練習したかを確認します。名簿は、スプレッドシートの「名簿」シートのA列（2行目から）に学籍番号を入力してください。</p>
+      <div class="admin-row">
+        <input type="date" id="range-from-date">
+        <input type="time" id="range-from-time" value="00:00">
+        <span>〜</span>
+        <input type="date" id="range-to-date">
+        <input type="time" id="range-to-time" value="23:59">
+        <button type="button" id="range-button" class="send-button">確認</button>
+      </div>
+      <div id="range-summary"></div>
+      <h4>利用者一覧</h4>
+      <div class="table-wrap"><table id="range-users"></table></div>
+      <h4>未利用者（名簿にあるが、期間中に利用なし）</h4>
+      <div id="range-nonusers"></div>
     </section>
 
     <!-- 授業監視 -->
