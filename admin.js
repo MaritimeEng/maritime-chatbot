@@ -111,6 +111,7 @@ async function loadSettings() {
   const { settings } = await api("getSettings");
   $("monitor-toggle").checked = settings.monitorMode;
   $("copypaste-toggle").checked = settings.copyPasteBan;
+  $("announcement-input").value = settings.announcement || "";
   $("settings-message").textContent = settings.updatedAt ? `最終変更: ${settings.updatedAt}` : "";
 }
 
@@ -119,7 +120,11 @@ async function saveSettings() {
   setBusy(btn, true);
   try {
     const { settings } = await api("setSettings", {
-      settings: { monitorMode: $("monitor-toggle").checked, copyPasteBan: $("copypaste-toggle").checked }
+      settings: {
+        monitorMode: $("monitor-toggle").checked,
+        copyPasteBan: $("copypaste-toggle").checked,
+        announcement: $("announcement-input").value.trim()
+      }
     });
     $("settings-message").textContent =
       `保存しました（監視モード: ${settings.monitorMode ? "ON" : "OFF"} / コピペ禁止: ${settings.copyPasteBan ? "ON" : "OFF"}）`;

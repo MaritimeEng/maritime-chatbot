@@ -15,22 +15,22 @@ const CONFIG = {
   // 各質問の entry 番号。「事前入力したURLを取得」で確認できます。
   entries: {
     studentId: "entry.504566204",   // 学籍番号
-    opponent:  "entry.1943825119",   // 相手役（Umitakamaru / Tokyo Martis / Listening）
+    opponent:  "entry.715153589",   // 相手役（Umitakamaru / Tokyo Martis / Listening）
     userInput: "entry.633984331",   // ユーザー入力
     response:  "entry.502434052",   // システム応答
     // ★フォームに「シナリオ名」の質問を追加したら、その entry 番号をここに入れてください。
     //   空のままでも、シナリオ名は「相手役」の欄に "Umitakamaru / crossing" の形で記録されます。
-    scenario:    "entry.715153589",   // 例: "entry.123456789"
+    scenario:    "",   // 例: "entry.123456789"
 
     // ★音声入力の分析用。質問を追加したら entry 番号を入れてください。
     //   recognized  : 音声認識がそのまま返した文（修正前）
     //   inputMethod : typing（手入力） / voice（認識結果をそのまま送信） / voice-edited（修正して送信）
-    recognized:  "entry.1891304124",   // 例: "entry.234567890"
-    inputMethod: "entry.795316116",   // 例: "entry.345678901"
+    recognized:  "",   // 例: "entry.234567890"
+    inputMethod: "",   // 例: "entry.345678901"
 
     // ★不正利用検知・コピペ監視用。フォームに質問を追加したら entry 番号を入れてください。
-    deviceId:    "entry.34099022",   // 例: "entry.456789012"
-    pasteCount:  "entry.790576789"    // 例: "entry.567890123"
+    deviceId:    "",   // 例: "entry.456789012"
+    pasteCount:  ""    // 例: "entry.567890123"
   },
 
   // 監視モードの設定を読み込む間隔（秒）。開発者ページで切り替えると、この間隔で学生の画面に反映されます
@@ -55,7 +55,7 @@ const CONFIG = {
 
 const MY_ROLE = "Shiojimaru";
 const MY_CALL_SIGN = "7KJH";
-const DEFAULT_RATE = 1.1;
+const DEFAULT_RATE = 1.3;
 const MIN_RATE = 0.5;
 const INPUT_MAX_HEIGHT = 200;   // style.css の #message-input max-height と合わせる
 
@@ -98,7 +98,7 @@ let currentVoiceQuality = ""; // "exact" | "lang" | "native-fallback" | "generic
 const stats = { attempts: 0, correct: 0 };
 
 // 開発者ページで切り替える設定（GAS から読み込む）
-let appSettings = { monitorMode: false, copyPasteBan: false };
+let appSettings = { monitorMode: false, copyPasteBan: false, announcement: "" };
 
 // 1回の送信までに貼り付け（またはその試み）が行われた回数
 let pasteCount = 0;
@@ -138,7 +138,11 @@ async function loadSettings() {
     const res = await fetch(`${url}?action=settings`, { cache: "no-store" });
     const data = await res.json();
     if (data && data.ok && data.settings) {
-      appSettings = { monitorMode: !!data.settings.monitorMode, copyPasteBan: !!data.settings.copyPasteBan };
+      appSettings = {
+        monitorMode: !!data.settings.monitorMode,
+        copyPasteBan: !!data.settings.copyPasteBan,
+        announcement: String(data.settings.announcement || "")
+      };
       applySettings();
     }
   } catch (e) {
@@ -149,6 +153,13 @@ async function loadSettings() {
 function applySettings() {
   const banner = document.getElementById("monitor-banner");
   if (banner) banner.style.display = appSettings.monitorMode ? "block" : "none";
+
+  // アナウンス（開発者ページで入力した一言。空欄なら隠す。文字は textContent で入れる）
+  const announcementBox = document.getElementById("announcement-banner");
+  if (announcementBox) {
+    announcementBox.textContent = appSettings.announcement;
+    announcementBox.style.display = appSettings.announcement ? "block" : "none";
+  }
 
   // 監視モード中は、解説ページ・シナリオ一覧ページへのリンクを隠す（nav.js が付けた印を使う）
   document.querySelectorAll(".nav-hide-in-monitor").forEach(el => {
