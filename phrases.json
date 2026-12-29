@@ -671,36 +671,36 @@
       ]
     },
     {
-      "en": "5 is on our starboard beam.",
-      "ja": "右舷正横に5。"
+      "en": "X is on our starboard beam.",
+      "ja": "右舷正横にX。"
     },
     {
-      "en": "We are ahead of 5.",
-      "ja": "本船は5の前方です。"
+      "en": "We are ahead of X.",
+      "ja": "本船はXの前方です。"
     },
     {
-      "en": "We are abeam of 5.",
-      "ja": "本船は5の正横です。"
+      "en": "We are abeam of X.",
+      "ja": "本船はXの正横です。"
     },
     {
-      "en": "We are astern of 5.",
-      "ja": "本船は5の後方です。"
+      "en": "We are astern of X.",
+      "ja": "本船はXの後方です。"
     },
     {
-      "en": "5 is dead ahead of us.",
-      "ja": "5が正船首にあります。"
+      "en": "X is dead ahead of us.",
+      "ja": "Xが正船首にあります。"
     },
     {
       "en": "Vessel astern of us will overtake us on our starboard side.",
       "ja": "本船の後方の船舶は本船の右舷側を追い越します。"
     },
     {
-      "en": "5 will cross ahead of us.",
-      "ja": "5は本船の前を横切ります。"
+      "en": "X will cross ahead of us.",
+      "ja": "Xは本船の前を横切ります。"
     },
     {
-      "en": "5 will pass astern of us.",
-      "ja": "5は本船のともをかわります。"
+      "en": "X will pass astern of us.",
+      "ja": "Xは本船のともをかわります。"
     },
     {
       "en": "Vessel ahead of us is on opposite course.",
@@ -710,12 +710,12 @@
       ]
     },
     {
-      "en": "5 is on the same course.",
-      "ja": "5は同航船だ。"
+      "en": "X is on the same course.",
+      "ja": "Xは同航船だ。"
     },
     {
-      "en": "5 is past and clear.",
-      "ja": "5は航過しました。"
+      "en": "X is past and clear.",
+      "ja": "Xは航過しました。"
     },
     {
       "en": "Let me brief you before handing over the watch.",

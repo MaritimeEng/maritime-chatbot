@@ -211,16 +211,27 @@ def drop_left_duplicates(items):
         kept.append(x)
     return kept
 
+# X・Y のうち、数字（単位の前にある X・Y）だけを 5 にする。
+# 船名の X・Y（X is on our starboard beam など）は、そのまま残す。
+EN_NUM = re.compile(r"\b[XY](?=\s(?:miles?|cables?|shackles?|meters?|degrees?|o'clock|points?|knots?)\b)")
+JA_NUM = re.compile(r"[XY](?=(?:マイル|ケーブル|節|メートル|度|時|ポイント|ノット))")
+
+def num_xy_en(s):
+    return EN_NUM.sub("5", s)
+
+def num_xy_ja(s):
+    return JA_NUM.sub("5", s)
+
 def replace_xy(items):
     for x in items:
-        x["en"] = re.sub(r"\b[XY]\b", "5", x["en"])
-        x["ja"] = x["ja"].replace("X", "5").replace("Y", "5")
+        x["en"] = num_xy_en(x["en"])
+        x["ja"] = num_xy_ja(x["ja"])
         if "note" in x:
-            x["note"] = re.sub(r"\b[XY]\b", "5", x["note"])
+            x["note"] = num_xy_en(x["note"])
         if "enAccept" in x:
-            x["enAccept"] = [re.sub(r"\b[XY]\b", "5", v) for v in x["enAccept"]]
+            x["enAccept"] = [num_xy_en(v) for v in x["enAccept"]]
         if "jaAccept" in x:
-            x["jaAccept"] = [v.replace("X", "5").replace("Y", "5") for v in x["jaAccept"]]
+            x["jaAccept"] = [num_xy_ja(v) for v in x["jaAccept"]]
     return items
 
 anchor = replace_xy(drop_left_duplicates(build(ANCHOR)))
